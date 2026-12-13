@@ -1,0 +1,36 @@
+name: Build desktop app
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Prepare
+        shell: bash
+        working-directory: desktop
+        run: |
+          mkdir -p app && cp ../index.html app/index.html
+          V="${GITHUB_REF_NAME#v}"; if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then npm version "$V" --no-git-tag-version --allow-same-version; fi
+          npm install
+      - name: Build and publish
+        working-directory: desktop
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx electron-builder --publish ${{ github.ref_type == 'tag' && 'always' || 'never' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qalib-${{ matrix.os }}
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.AppImage
