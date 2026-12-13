@@ -5,19 +5,69 @@
   "description": "قالب: ستوديو تصميم الطباعة ثلاثية الأبعاد",
   "author": "MrMoh1430",
   "main": "main.js",
-  "scripts": { "start": "electron .", "dist": "electron-builder --publish always" },
-  "dependencies": { "electron-updater": "^6.3.9" },
-  "devDependencies": { "electron": "^33.2.1", "electron-builder": "^25.1.8" },
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
   "build": {
     "appId": "io.github.mrmoh1430.qalib",
     "productName": "Qalib Studio",
     "artifactName": "Qalib-Studio-${version}-${os}.${ext}",
-    "files": ["main.js", "preload.js", "app/**", "build/icon.png"],
-    "directories": { "output": "dist" },
-    "win": { "target": "nsis", "icon": "build/icon.png" },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "Qalib Studio" },
-    "linux": { "target": "AppImage", "icon": "build/icon.png", "category": "Graphics" },
-    "fileAssociations": [{ "ext": ["stl", "3mf", "obj"], "name": "3D model", "role": "Viewer" }],
-    "publish": [{ "provider": "github", "owner": "MrMoh1430", "repo": "qalib-studio", "releaseType": "release" }]
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Qalib Studio"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "build/icon.png",
+      "category": "Graphics"
+    },
+    "fileAssociations": [
+      {
+        "ext": "stl",
+        "name": "STL model",
+        "role": "Viewer"
+      },
+      {
+        "ext": "3mf",
+        "name": "3MF model",
+        "role": "Viewer"
+      },
+      {
+        "ext": "obj",
+        "name": "OBJ model",
+        "role": "Viewer"
+      }
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "MrMoh1430",
+        "repo": "qalib-studio",
+        "releaseType": "release"
+      }
+    ]
   }
 }
