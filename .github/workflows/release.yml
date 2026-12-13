@@ -1,7 +1,8 @@
 name: Build desktop app
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['version.json']
   workflow_dispatch:
 permissions:
   contents: write
@@ -21,13 +22,13 @@ jobs:
         working-directory: desktop
         run: |
           mkdir -p app && cp ../index.html app/index.html
-          V="${GITHUB_REF_NAME#v}"; if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then npm version "$V" --no-git-tag-version --allow-same-version; fi
+          V=$(node -p "require('../version.json').version"); npm version "$V" --no-git-tag-version --allow-same-version
           npm install
       - name: Build and publish
         working-directory: desktop
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx electron-builder --publish ${{ github.ref_type == 'tag' && 'always' || 'never' }}
+        run: npx electron-builder --publish always
       - uses: actions/upload-artifact@v4
         with:
           name: qalib-${{ matrix.os }}
